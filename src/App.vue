@@ -14,6 +14,7 @@ import Block from './components/Block.vue';
 import Results from './components/Results.vue';
 
 export default {
+  
   name: 'App',
   components: {
     Block, Results
@@ -24,22 +25,49 @@ export default {
       showResults: false,
       remark: "Slow as a Pig",
       reactionTime: 0,
-      isPlaying: false
+      isPlaying: false,
+      startTime: null
     }    
   },
+
   methods: {
     handleBtnClick() {
       this.isPlaying = true;
-
+      this.showResults = false;
+      
+      //block shows after 2 seconds 
       setTimeout(() => {
         this.showBlock = true;
-      }, 3000)
-    },
-    handleBlockClick() {
-      this.showBlock = false;
-      this.showResults = true;
 
+        // start measuring time here
+        this.startTime = Date.now()
+      }, 2000);
+    },
+
+    handleBlockClick() {
+      this.reactionTime = Date.now() - this.startTime
+      this.remark = this.getRemark(this.reactionTime)
+      // stop measuring time here
+      // update reactionTime variable here
+      this.showBlock = false;
+
+      setTimeout(() => {
+        this.isPlaying = false;
+        this.showResults = true;
+      }, 1000)
+
+    },
+
+    getRemark(time) {
+       if (time < 150) return "🚀 Incredible!";
+      if (time < 200) return "⚡ Awesome!";
+      if (time < 250) return "👍 Great!";
+      if (time < 300) return "😊 Good!";
+      if (time < 350) return "😐 Okay!";
+      if (time < 400) return "🐌 Slow!";
+      return "🐢 Very Slow!";
     }
+
 
   }
 
@@ -74,6 +102,10 @@ export default {
 .play-btn.playing {
   cursor: not-allowed;
   background-color: #1ca46764;
+}
+
+.results-area {
+  margin-top: 2rem;
 }
 
 </style>
