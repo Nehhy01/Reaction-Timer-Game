@@ -45,16 +45,15 @@ export default {
     },
 
     handleBlockClick() {
-      this.reactionTime = Date.now() - this.startTime
+      this.reactionTime = (Date.now() - this.startTime)
       this.remark = this.getRemark(this.reactionTime)
-      // stop measuring time here
-      // update reactionTime variable here
+      this.reactionTime /= 1000
       this.showBlock = false;
 
       setTimeout(() => {
         this.isPlaying = false;
         this.showResults = true;
-      }, 1000)
+      }, 800)
 
     },
 
