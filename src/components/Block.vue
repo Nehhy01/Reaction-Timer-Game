@@ -8,6 +8,13 @@ export default {
   data() {
     return {};
   },
+    mounted() {
+console.log("We mount!")
+},
+unmounted() {
+    console.log("omo, we don unmount!")
+
+  },
 };
 </script>
 

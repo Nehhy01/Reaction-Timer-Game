@@ -1,7 +1,7 @@
 <template>
   <h1>Nehhy Reaction Timer</h1>
   <button @click="handleBtnClick" class="play-btn" :class='{playing: isPlaying}'>Play</button>
-  <div @click="handleBlockClick" class="game-area" v-show="showBlock">
+  <div @click="handleBlockClick" class="game-area" v-if="showBlock">
     <Block/>
     </div>
     <div class="results-area" v-show="showResults">
@@ -42,7 +42,7 @@ export default {
         // start measuring time here
         this.startTime = Date.now()
       }, 2000);
-    },
+    }, 
 
     handleBlockClick() {
       this.reactionTime = (Date.now() - this.startTime)

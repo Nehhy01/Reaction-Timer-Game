@@ -8,7 +8,7 @@ export default {
   name: "ComponentName",
   props: ["remark", "reactionTime"],
   data() {
-    return {};
+    return {}; 
   },
 };
 </script>
