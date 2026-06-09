@@ -47,7 +47,10 @@ export default {
     handleBlockClick() {
       this.reactionTime = (Date.now() - this.startTime)
       this.remark = this.getRemark(this.reactionTime)
+      
+      // convert time to seconds then round it off to two places
       this.reactionTime /= 1000
+      this.reactionTime = this.reactionTime.toFixed(2)
       this.showBlock = false;
 
       setTimeout(() => {
@@ -58,12 +61,12 @@ export default {
     },
 
     getRemark(time) {
-       if (time < 150) return "🚀 Incredible!";
-      if (time < 200) return "⚡ Awesome!";
-      if (time < 250) return "👍 Great!";
-      if (time < 300) return "😊 Good!";
-      if (time < 350) return "😐 Okay!";
-      if (time < 400) return "🐌 Slow!";
+       if (time < 300) return "🚀 Incredible!";
+      if (time < 400) return "⚡ Awesome!";
+      if (time < 500) return "👍 Great!";
+      if (time < 600) return "😊 Good!";
+      if (time < 700) return "😐 Okay!";
+      if (time < 800) return "🐌 Slow!";
       return "🐢 Very Slow!";
     }
 
